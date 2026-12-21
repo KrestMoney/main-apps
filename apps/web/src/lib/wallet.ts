@@ -25,7 +25,7 @@ import {
   type CctpSourceChain,
   type EvmSigner,
   type KrestConfig,
-} from "krest-agent-pay";
+} from "krest-arc-pay";
 
 export type WalletProviderId = "injected" | "local";
 

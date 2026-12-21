@@ -1,8 +1,17 @@
 {
-  "name": "krest-agent-pay",
+  "name": "krest-arc-pay",
   "version": "0.1.0",
-  "description": "Autonomous AI agent treasury SDK, x402/MPP CLI, EIP-712 Guardian Principal Guard, and MCP server for Circle's Arc",
+  "description": "Autonomous AI agent treasury SDK, x402/MPP CLI, Circle CCTP V2 helpers, EIP-712 Guardian Principal Guard, and MCP server for Circle's Arc",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KrestMoney/main-apps.git",
+    "directory": "packages/agent-pay"
+  },
+  "homepage": "https://krest-main.vercel.app",
+  "publishConfig": {
+    "access": "public"
+  },
   "keywords": [
     "arc",
     "circle",

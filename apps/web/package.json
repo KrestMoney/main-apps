@@ -4,12 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm --prefix ../.. run build -w krest-agent-pay && next build",
+    "build": "npm --prefix ../.. run build -w krest-arc-pay && next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
-    "krest-agent-pay": "*",
+    "krest-arc-pay": "*",
     "viem": "^2.23.0",
     "next": "15.5.31",
     "react": "19.3.1",

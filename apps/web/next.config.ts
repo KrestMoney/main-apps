@@ -27,7 +27,7 @@ function loadRootEnv(): Record<string, string> {
 const rootPublicEnv = loadRootEnv();
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["krest-agent-pay"],
+  transpilePackages: ["krest-arc-pay"],
   env: rootPublicEnv,
 };
 

@@ -7,7 +7,7 @@ import {
   formatTokenUnits,
   KrestContractError,
   parseArcContractError,
-} from "krest-agent-pay";
+} from "krest-arc-pay";
 import { getDemoAgentPrivateKey, getServerKrestContext } from "@/lib/server-krest";
 import { syncLiveOraclesOnArc } from "@/lib/oracle-sync";
 

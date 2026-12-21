@@ -45,7 +45,7 @@ User Wallet (MetaMask / Rabby / Local Arc Testnet Wallet)
    │   Withdraw Principal ◀─────────────┘  │ JIT Auto-Harvest (inside executeAgentPayment)
    │   (optional EIP-712 Guardian Guard)   │ + permissionless harvestStrategyYieldFor()
    │                                       ▼
-   └── Issue Scoped Agent Key ──▶ AI Agent (krest-agent-pay viem SDK / CLI / krest-mcp)
+   └── Issue Scoped Agent Key ──▶ AI Agent (krest-arc-pay viem SDK / CLI / krest-mcp)
        + ERC-8004 Passport                 │
                                            ├── 1. Hits paid API ──▶ HTTP 402 (USDC / EURC / sBTC / EUR / GBP / NGN)
                                            ├── 2. Calls AgentVault.executeAgentPayment()
@@ -66,7 +66,7 @@ User Wallet (MetaMask / Rabby / Local Arc Testnet Wallet)
   - `src/OracleGuard.sol` — Reusable `AggregatorV3` multi-provider medianizer and deviation circuit breaker (`minSources = 2`, 8-decimal canonical USD normalization).
   - `src/ArcYieldStrategy.sol` — Standard ERC-4626 tokenized yield strategy vault.
   - `src/KrestPriceFeed.sol` — Standard `AggregatorV3Interface` price feed.
-- **`packages/agent-pay/`** — `krest-agent-pay` TypeScript SDK (`viem`), Circle CCTP V2 + Stellar Domain `27` + Stacks xReserve Domain `10003` helpers, EIP-712 Guardian helpers, `agentFetch()` HTTP 402 client, `krest-pay` CLI, and `krest-mcp` stdio MCP server (**10 Vitest tests**).
+- **`packages/agent-pay/`** — `krest-arc-pay` TypeScript SDK (`viem`), Circle CCTP V2 + Stellar Domain `27` + Stacks xReserve Domain `10003` helpers, EIP-712 Guardian helpers, `agentFetch()` HTTP 402 client, `krest-pay` CLI, and `krest-mcp` stdio MCP server (**10 Vitest tests**).
 - **`apps/web/`** — Next.js 15 Apple/Google-inspired flat Titanium Orange web app:
   - `/` — **My Treasury**: Multi-user treasury cockpit, Morpho V2 auto-yield, CCTP V2 cross-chain funding, **Cross-Chain AI Marketplace & 1-Click Allowlist**, ERC-8004 Agent Passports, EIP-712 Guardian Lock, Receipts, and 2-Provider Oracle Consensus.
   - `/demo` — **1-Click Live Judge Sandbox**: 5 real on-chain Arc scenarios, **Live Prompt-Injection Simulator & Autonomous AI Agent Chat**, **Local-Currency (`EUR`/`GBP`/`NGN`/`sBTC`) & Circle StableFX RFQ Quote Engine**, live oracle sync, and public x402 receipts ledger.

@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import type { Address } from "viem";
-import { formatTokenUnits } from "krest-agent-pay";
+import { formatTokenUnits } from "krest-arc-pay";
 import { Navbar } from "@/components/Navbar";
 import { MagneticButton } from "@/components/interactions/MagneticButton";
 import { ScrollReveal } from "@/components/interactions/ScrollReveal";

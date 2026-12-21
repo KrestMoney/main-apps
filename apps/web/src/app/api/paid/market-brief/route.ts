@@ -7,7 +7,7 @@ import {
   formatTokenUnits,
   getArcScanTxUrl,
   type X402Challenge,
-} from "krest-agent-pay";
+} from "krest-arc-pay";
 import { getRedeemedTxSet, getServerKrestContext } from "@/lib/server-krest";
 
 export const dynamic = "force-dynamic";

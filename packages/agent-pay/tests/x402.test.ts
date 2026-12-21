@@ -26,7 +26,7 @@ import {
 import { verifyTypedData } from "viem";
 import { GUARDIAN_EIP712_TYPES, guardianDomain } from "../src/guardian.js";
 
-describe("krest-agent-pay x402, formatting, errors, and EIP-712 guardian", () => {
+describe("krest-arc-pay x402, formatting, errors, and EIP-712 guardian", () => {
   const sampleChallenge: X402Challenge = {
     protocol: "x402/arc-evm",
     network: "testnet",

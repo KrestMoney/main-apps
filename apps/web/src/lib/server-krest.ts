@@ -4,7 +4,7 @@ import {
   KrestVaultClient,
   type KrestConfig,
   loadKrestConfig,
-} from "krest-agent-pay";
+} from "krest-arc-pay";
 
 let envLoaded = false;
 

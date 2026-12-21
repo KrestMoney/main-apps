@@ -4,7 +4,7 @@ import {
   KrestContractError,
   parseArcContractError,
   privateKeySigner,
-} from "krest-agent-pay";
+} from "krest-arc-pay";
 import { getOwnerPrivateKey, getServerKrestContext } from "@/lib/server-krest";
 
 export const dynamic = "force-dynamic";

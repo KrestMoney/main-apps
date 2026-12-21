@@ -18,7 +18,7 @@ import {
   type CctpSourceChain,
   type KrestConfig,
   type TxWriteResult,
-} from "krest-agent-pay";
+} from "krest-arc-pay";
 import { getCrossChainMarketplaceCatalog } from "@/lib/marketplace";
 import { Navbar } from "@/components/Navbar";
 import { MagneticButton } from "@/components/interactions/MagneticButton";
@@ -704,7 +704,7 @@ export function TreasuryApp() {
   );
 
   const integrationSdk = [
-    `import { KrestVaultClient, loadKrestConfig, agentFetch } from "krest-agent-pay";`,
+    `import { KrestVaultClient, loadKrestConfig, agentFetch } from "krest-arc-pay";`,
     ``,
     `const client = new KrestVaultClient(loadKrestConfig(process.env));`,
     `const res = await agentFetch(`,

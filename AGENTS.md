@@ -29,7 +29,7 @@ Add to your `mcp.json` (Claude Desktop, Cursor, Windsurf, Antigravity):
 ## Developer Commands
 - `forge test -vv --root contracts` — Run all 21 Solidity tests.
 - `npm test` — Run Vitest SDK, EIP-712 Guardian, x402, and MCP server tests.
-- `npm run dev` — Build `krest-agent-pay` and start Next.js on `http://localhost:3000`.
+- `npm run dev` — Build `krest-arc-pay` and start Next.js on `http://localhost:3000`.
 - `npm run build` — Production build of SDK + web app.
 - `npm run cli -- status [ownerAddress]` / `npm run cli -- pay <url>` — Run `krest-pay` CLI.
 - `npm run mcp` — Start `krest-mcp` stdio MCP server.

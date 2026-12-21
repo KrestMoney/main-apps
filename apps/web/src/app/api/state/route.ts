@@ -4,7 +4,7 @@ import {
   format8DecPriceToUsd,
   formatTokenUnits,
   getArcScanAddressUrl,
-} from "krest-agent-pay";
+} from "krest-arc-pay";
 import { getServerKrestContext } from "@/lib/server-krest";
 
 export const dynamic = "force-dynamic";

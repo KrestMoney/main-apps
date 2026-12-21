@@ -7,10 +7,10 @@
     "apps/web"
   ],
   "scripts": {
-    "dev": "npm run build -w krest-agent-pay && npm run dev -w apps/web",
-    "build": "npm run build -w krest-agent-pay && npm run build -w apps/web",
-    "test": "npm test -w krest-agent-pay",
-    "cli": "npm run cli -w krest-agent-pay --",
-    "mcp": "npm run mcp -w krest-agent-pay"
+    "dev": "npm run build -w krest-arc-pay && npm run dev -w apps/web",
+    "build": "npm run build -w krest-arc-pay && npm run build -w apps/web",
+    "test": "npm test -w krest-arc-pay",
+    "cli": "npm run cli -w krest-arc-pay --",
+    "mcp": "npm run mcp -w krest-arc-pay"
   }
 }

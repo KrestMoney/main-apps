@@ -1,5 +1,5 @@
 import type { Address, Hex } from "viem";
-import { AGGREGATOR_V3_ABI, privateKeySigner } from "krest-agent-pay";
+import { AGGREGATOR_V3_ABI, privateKeySigner } from "krest-arc-pay";
 import { getOwnerPrivateKey, getServerKrestContext } from "@/lib/server-krest";
 
 interface DualMarketQuotes {
