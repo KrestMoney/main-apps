@@ -506,20 +506,39 @@ export function TreasuryApp() {
     setBusy("cctp-relay");
     setNotice(null);
     try {
-      const res = await relayCctpDepositOnArc({
-        config,
-        wallet,
-        cctpReceiverAddress: receiver,
-        message: cctpAttestation.message,
-        attestation: cctpAttestation.attestation,
-        lockAsPrincipal: cctpBurnTx.lockAsPrincipal,
+      // Try zero-gas Arc server relayer first so users don't need Arc gas or wallet RPC tweaks
+      let explorerUrl: string | undefined;
+      const relayRes = await fetch("/api/cctp/relay", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: cctpAttestation.message,
+          attestation: cctpAttestation.attestation,
+          beneficiary: wallet.address,
+          lockAsPrincipal: cctpBurnTx.lockAsPrincipal,
+        }),
       });
+      if (relayRes.ok) {
+        const relayData = (await relayRes.json()) as { explorerUrl?: string };
+        explorerUrl = relayData.explorerUrl;
+      } else {
+        // Fallback to direct user wallet relay on Arc Testnet
+        const res = await relayCctpDepositOnArc({
+          config,
+          wallet,
+          cctpReceiverAddress: receiver,
+          message: cctpAttestation.message,
+          attestation: cctpAttestation.attestation,
+          lockAsPrincipal: cctpBurnTx.lockAsPrincipal,
+        });
+        explorerUrl = res.explorerUrl;
+      }
       setNotice({
         kind: "settled",
         text: cctpBurnTx.lockAsPrincipal
           ? "CCTP V2 minted USDC on Arc & auto-deployed directly into Circle Earn · Morpho V2!"
           : "CCTP V2 minted USDC on Arc into your Spendable Yield pool!",
-        url: res.explorerUrl,
+        url: explorerUrl,
       });
       setCctpBurnTx(null);
       setCctpAttestation(null);
@@ -1579,8 +1598,8 @@ export function TreasuryApp() {
                                   className="w-full !rounded-full"
                                 >
                                   {busy === "cctp-relay"
-                                    ? "Minting & Deploying on Arc…"
-                                    : "3. Mint & Auto-Deposit on Arc"}
+                                    ? "Auto-Relaying to Morpho V2…"
+                                    : "3. Auto-Relay & Deposit on Arc (Zero Gas)"}
                                 </MagneticButton>
                               )}
                             </div>

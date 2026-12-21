@@ -175,10 +175,13 @@ export async function GET(req: NextRequest) {
       );
     }
 
+    // Allow a 1% spot FX quote tolerance between the HTTP 402 challenge and settlement retry
+    const minAcceptedAmount = pricingMeta ? (priceUnits * 99n) / 100n : priceUnits;
+
     const verifiedReceipt = await client.verifyAgentPaymentTx(proof.txHash, {
       merchant: config.demoMerchantAddress,
       token: tokenAddress,
-      minAmount: priceUnits,
+      minAmount: minAcceptedAmount,
     });
     redeemed.add(proof.txHash);
 
