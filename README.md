@@ -8,7 +8,7 @@ Krest makes **Circle's Arc** (`Chain ID 5042002`, native **USDC** gas, sub-secon
 - **True Perpetual Agents (Just-in-Time Auto-Harvest):** `AgentVault` automatically harvests accrued ERC-4626 yield into `spendableYield` inside `executeAgentPayment()` whenever liquid yield runs low — plus permissionless `harvestStrategyYieldFor(owner, token)` for keepers.
 - **Cross-Chain Arc Treasury Hub (CCTP V2 + xReserve):** Inbound USDC arrives from Base, Ethereum, Arbitrum, or Optimism via **Circle CCTP V2 (`KrestCctpReceiver`)** and lands straight into Morpho V2 in one transaction. Outbound `executeCrossChainAgentPayment()` dispatches policy-guarded native USDC across EVM chains and **Stellar (`CCTP V2 Domain 27`)**, with **Stacks (`Circle xReserve Domain 10003`, `USDCx`)** and `sBTC` FX support built into the SDK & AI Marketplace.
 - **Cross-Chain AI Marketplace & 1-Click Allowlist:** Browse verified x402 / MPP AI services across Arc, EVM, Stellar, and Stacks and toggle merchants into your agent's on-chain allowlist with one click.
-- **Live Prompt-Injection Simulator & MCP Agent Chat (`/demo`):** Chat with a live AI agent connected to real Krest MCP tools on Arc Testnet — run legitimate `USDC`, `EURC`, `sBTC`, `EUR`, `GBP`, or `NGN` x402 purchases or attempt prompt-injection attacks and watch `AgentVault` revert on-chain (`#9 MerchantNotAllowed`, `#10 ExceedsPerTxLimit`, `#13 OracleCheckFailed`, `#14 InsufficientSpendableYield`).
+- **Live Prompt-Injection Simulator & MCP Agent Chat (`/demo`):** Chat with a live AI agent connected to real Krest MCP tools on Arc Testnet — run legitimate `USDC`, `EURC`, `sBTC`, `ETH`, or `SOL` 5-minute rate-locked x402 purchases or attempt prompt-injection attacks and watch `AgentVault` revert on-chain (`#9 MerchantNotAllowed`, `#10 ExceedsPerTxLimit`, `#13 OracleCheckFailed`, `#14 InsufficientSpendableYield`).
 - **Institutional Standards:** 2-provider `AggregatorV3` **OracleGuard** medianizer (`minSources = 2`), **Circle StableFX RFQ** quote engine (with transparent `OracleGuard` fallback), **ERC-8004-style On-Chain Agent Reputation Passport** (`getAgentPassport`), **EIP-712 Guardian Principal Guard**, and structured **`KrestInvoiceMemo`** hashes on every receipt.
 
 > **Repositories:** [Main Apps & SDK](https://github.com/KrestMoney/main-apps) · [Smart Contracts](https://github.com/KrestMoney/contracts) · [Design System](https://github.com/KrestMoney/designs)
@@ -47,7 +47,7 @@ User Wallet (MetaMask / Rabby / Local Arc Testnet Wallet)
    │                                       ▼
    └── Issue Scoped Agent Key ──▶ AI Agent (krest-arc-pay viem SDK / CLI / krest-mcp)
        + ERC-8004 Passport                 │
-                                           ├── 1. Hits paid API ──▶ HTTP 402 (USDC / EURC / sBTC / EUR / GBP / NGN)
+                                           ├── 1. Hits paid API ──▶ HTTP 402 (5-min rate-locked USDC / EURC / sBTC / ETH / SOL)
                                            ├── 2. Calls AgentVault.executeAgentPayment()
                                            │      or executeCrossChainAgentPayment() (CCTP V2 → EVM / Stellar Dom 27)
                                            │        ├── Checks per-tx, 24h cap, merchant & token allowlist
@@ -69,7 +69,7 @@ User Wallet (MetaMask / Rabby / Local Arc Testnet Wallet)
 - **`packages/agent-pay/`** — `krest-arc-pay` TypeScript SDK (`viem`), Circle CCTP V2 + Stellar Domain `27` + Stacks xReserve Domain `10003` helpers, EIP-712 Guardian helpers, `agentFetch()` HTTP 402 client, `krest-pay` CLI, and `krest-mcp` stdio MCP server (**10 Vitest tests**).
 - **`apps/web/`** — Next.js 15 Apple/Google-inspired flat Titanium Orange web app:
   - `/` — **My Treasury**: Multi-user treasury cockpit, Morpho V2 auto-yield, CCTP V2 cross-chain funding, **Cross-Chain AI Marketplace & 1-Click Allowlist**, ERC-8004 Agent Passports, EIP-712 Guardian Lock, Receipts, and 2-Provider Oracle Consensus.
-  - `/demo` — **1-Click Live Judge Sandbox**: 5 real on-chain Arc scenarios, **Live Prompt-Injection Simulator & Autonomous AI Agent Chat**, **Local-Currency (`EUR`/`GBP`/`NGN`/`sBTC`) & Circle StableFX RFQ Quote Engine**, live oracle sync, and public x402 receipts ledger.
+  - `/demo` — **1-Click Live Judge Sandbox**: 5 real on-chain Arc scenarios, **Live Prompt-Injection Simulator & Autonomous AI Agent Chat**, **5-Min Rate-Locked Crypto (`sBTC`/`ETH`/`SOL`) & Circle Stablecoin (`USDC`/`EURC`) StableFX Quote Engine**, live oracle sync, and public x402 receipts ledger.
   - `/api/paid/market-brief`, `/api/fx/quote`, `/api/agent/chat`, `/api/agent/run`, `/api/oracle/sync`, `/api/state`, `/api/vault/action`.
 
 ---

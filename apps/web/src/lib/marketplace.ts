@@ -26,12 +26,12 @@ export function getCrossChainMarketplaceCatalog(
       chainName: "Arc Testnet",
       ecosystem: "Arc",
       domainLabel: "Arc Dom 26",
-      pricingLabel: "0.25 USDC / 0.20 EURC / sBTC / GBP / NGN",
-      settlementRail: "Arc Native x402 · Sub-Second",
+      pricingLabel: "0.25 USDC / 0.20 EURC / sBTC / ETH",
+      settlementRail: "Arc Native x402 · 5-Min Rate Lock",
       endpoint: "/api/paid/market-brief?currency=USDC",
       merchantAddress: demoMerchantAddress,
       description:
-        "Live HTTP 402 market intelligence verified by Arc's 2-provider AggregatorV3 OracleGuard. Supports dynamic FX quotes in sBTC, EUR, GBP, and NGN settled strictly from yield.",
+        "Live HTTP 402 market intelligence verified by Arc's 2-provider AggregatorV3 OracleGuard. Supports 5-minute rate-locked quotes in sBTC, ETH, SOL, EURC, and USDC settled strictly from yield.",
       liveOnArcDemo: true,
     },
     {
@@ -64,17 +64,17 @@ export function getCrossChainMarketplaceCatalog(
     },
     {
       id: "stellar-anchor-fx",
-      name: "Stellar Soroban Remittance & Anchor FX",
+      name: "Stellar Soroban Stablecoin Liquidity & FX",
       category: "FX & Anchors",
       chainName: "Stellar Testnet",
       ecosystem: "Stellar",
       domainLabel: "CCTP V2 · Dom 27",
-      pricingLabel: "0.20 EUR / 400 NGN → USDC",
+      pricingLabel: "0.20 EURC / 0.25 USDC",
       settlementRail: "Arc AgentVault → CCTP V2 Domain 27 (SAC)",
       endpoint: "https://x402.stellar.example/v1/anchor-fx",
       merchantAddress: "0x57E11A4000000000000000000000000000000027",
       description:
-        "Soroban x402 services & emerging-market anchor payouts on Stellar. Dispatches native USDC from Arc via Circle CCTP V2 Domain 27 (CctpForwarder).",
+        "Soroban x402 APIs and Circle stablecoin settlement on Stellar. Dispatches native USDC from Arc via Circle CCTP V2 Domain 27 (CctpForwarder).",
     },
     {
       id: "stacks-sbtc-mempool",
